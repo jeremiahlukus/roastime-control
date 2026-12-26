@@ -19,7 +19,7 @@ def stop(msg): log("NOTIFY "+msg); save(); sys.exit(0)
 NAME="Claude - Polar Expresso Holiday Blend"
 # latest acceptable time (s) to reach each IBTS mark; behind it -> one more power step (max P9)
 PACE=[(150,270),(170,390),(190,540)]
-STEPS=[("yellow150",150,[("fan",3)]),("mid175",175,[("power",7),("fan",4)]),("pre190",190,[("power",6)]),("fc199",199,[("power",5),("fan",5)]),("dev208",208,[("power",4),("fan",6)])]
+STEPS=[("yellow150",150,[("fan",3)]),("mid175",175,[("fan",4)]),("pre190",190,[("power",7)]),("fc199",199,[("power",6),("fan",5)]),("dev208",208,[("power",5),("fan",6)])]
 lastlog=0
 while True:
     try: s=state()
@@ -48,12 +48,15 @@ while True:
                     for k,v in acts:
                         setv(k,v)
                     S["done"].append(name); save(); log(f"step {name} at t={mmss(t)} IBTS={ib:.1f}")
-                    if name=="pre190": stop(f"IBTS {ib:.0f} at {mmss(t)}: P6, first crack expected soon.")
+                    if name=="pre190": stop(f"IBTS {ib:.0f} at {mmss(t)}: P7, first crack expected soon.")
             if s.get("fc") and S["fc_ibts"] is None:
                 S["fc_ibts"]=ib; S["target"]=max(213,min(219,round(ib+17))); save()
-                if "fc199" not in S["done"]: setv("power",5); setv("fan",5); S["done"].append("fc199"); save()
+                if "fc199" not in S["done"]: setv("power",6); setv("fan",5); S["done"].append("fc199"); save()
                 log(f"first crack marked at t={mmss(t)} IBTS={ib:.1f}; drop target {S['target']}")
             if S["target"] is None and ib>=206: S["target"]=216; save(); log("no first crack mark by 206; drop target defaults to 216")
+            if S["target"] and ib>=S["target"] and "ended" not in S["told"]:
+                run(f"{R}.sendCommandToRoaster(1).then(x=>1)"); S["told"].append("ended"); S["told"].append("drop")
+                stop(f"IBTS {ib:.1f} at {mmss(t)}: reached drop target {S['target']}. PRS pressed to end the roast and start cooling.")
             if S["target"] and ib>=S["target"]-3 and "drop" not in S["told"]:
                 S["told"].append("drop"); stop(f"IBTS {ib:.1f} at {mmss(t)}: within 3 of drop target {S['target']}.")
             if ib>=221 and "hot" not in S["told"]:
