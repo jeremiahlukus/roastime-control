@@ -27,8 +27,11 @@ while True:
     st=s["status"]; t=s.get("t") or 0; ib=s.get("ibts") or 0; pr=s.get("probe") or 0; ls=s.get("last") or {}
     if time.time()-lastlog>=15:
         log(f"{st} t={mmss(t)} IBTS={ib:.1f} probe={pr:.1f} RoR={s.get('ror')} P{ls.get('power')} F{ls.get('fan')} D{ls.get('drum')}"); lastlog=time.time()
-    if st=="Charge" and "charge" not in S["told"]:
-        S["told"].append("charge"); stop(f"Preheat reached (IBTS {ib:.0f}). Ready to charge.")
+    # RoasTime can keep showing "Preheat" after the roaster has reached its target and stopped heating,
+    # so the temperature itself also counts as ready to charge.
+    ph=s.get("preheat") or 0
+    if "charge" not in S["told"] and (st=="Charge" or (st=="Preheat" and ph and ib>=ph-2)):
+        S["told"].append("charge"); stop(f"Preheat reached: IBTS {ib:.0f} on a target of {ph} (status {st}). Ready to charge.")
     if st=="Roasting":
         if "init" not in S["done"]:
             time.sleep(2); ok=[setv("power",8), setv("fan",2), setv("drum",9)]
