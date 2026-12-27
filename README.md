@@ -23,7 +23,13 @@ open -a RoasTime --args --remote-debugging-port=9222 --remote-allow-origins='*'
 pip install websockets
 ```
 
+Without restarting RoasTime: `kill -USR1 <pid of RoasTime>` opens the main process's
+inspector on port 9229, and `page.py` runs an expression in the window through it. Used
+for the library (recipes, roasts, beans) when no roast is running.
+
 ## Files
+
+- `page.py`: the same as `cdp.py`, through the inspector above. `python3 page.py '<expression>'`
 
 - `cdp.py`: evaluates JavaScript in the RoasTime page. `python3 cdp.py '<expression>'`
 - `r.py`: one roaster action per call.
@@ -59,3 +65,19 @@ First run, 26 Dec 2026: yellowing 4:25, first crack 8:20 at IBTS 195°C, ended 1
 IBTS 214°C (2:37 of development, 24% of the roast).
 
 Edit `STEPS`, `PACE` and the charge settings in `ctl.py` for another coffee or batch size.
+
+## The recipe and the beans (26 Dec 2026)
+
+- **Recipe "Claude - Polar Expresso Holiday Blend"** was made in RoasTime from the first
+  roast with the app's own "Create Recipe" (steps copied from the roast, IBTS triggered):
+  preheat 270°C, start P8 F2 D9, F3 at 151.8°C, F4 at 175.3°C, P7 at 190.8°C, P6 and F5
+  at 195.5°C, end alert at 214.4°C. Saved with `recipes.createRecipe()` in the page.
+- In a recipe every condition of a step must hold (`events[n].every(...)`): "417.8°F &
+  Time 8:00" means the temperature **and** the time. The end step's time is set to 8:00
+  so that the temperature decides. The end step only sounds the alert: a person presses
+  PRS.
+- **Beans are not created in RoasTime.** "Manage Beans" opens roast.world, where the
+  inventory lives (`/beans/new`: vendor, name, weight, cost); `beans.sync()` in the page
+  brings it into the app. A roast is linked with
+  `roasts.updateRoastFieldValue(uid, "beanId", <bean uid>)`, which takes its green weight
+  off the bean's stock on roast.world.
