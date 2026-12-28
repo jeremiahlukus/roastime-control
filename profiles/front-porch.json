@@ -1,0 +1,22 @@
+{
+  "name": "Claude - Guatemala Xinabajul Donaldo Villatoro",
+  "coffee": "Front Porch",
+  "lot": "Sweet Maria's Guatemala Xinabajul Donaldo Villatoro (washed, Huehuetenango)",
+  "aim": "City+ to Full City",
+  "green_g": 756,
+  "preheat": 270,
+  "charge": {"power": 8, "fan": 2, "drum": 9},
+  "pace": [[150, 270], [170, 390], [190, 540]],
+  "steps": [
+    {"name": "yellow150", "ibts": 150, "set": {"fan": 3}},
+    {"name": "mid170", "ibts": 170, "set": {"power": 7}},
+    {"name": "pre187", "ibts": 187, "set": {"fan": 4}, "notify": "P7 F4, first crack expected soon."},
+    {"name": "fc198", "ibts": 198, "set": {"power": 6, "fan": 5}, "at_first_crack": true},
+    {"name": "dev206", "ibts": 206, "set": {"power": 5}}
+  ],
+  "drop": {"after_first_crack": 15, "min": 209, "max": 213, "no_mark_by": 205, "if_no_mark": 211},
+  "too_hot": 217,
+  "expect": "Yellowing near 4:30, first crack 8:15 to 9:00 near IBTS 195 to 200, out 2:00 to 2:30 later, 10:30 to 11:15 in all. Weight loss 14 to 15.5%.",
+  "rest": "2 to 3 days for drip, 5 to 10 for espresso.",
+  "tried": "Not roasted yet."
+}

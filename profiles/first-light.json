@@ -1,0 +1,20 @@
+{
+  "name": "Claude - Ethiopia Uraga Raro Boda",
+  "coffee": "First Light",
+  "lot": "Sweet Maria's Ethiopia Uraga Raro Boda (washed, heirloom)",
+  "aim": "City to City+",
+  "green_g": 756,
+  "preheat": 265,
+  "charge": {"power": 8, "fan": 2, "drum": 9},
+  "pace": [[150, 270], [170, 390], [190, 540]],
+  "steps": [
+    {"name": "yellow150", "ibts": 150, "set": {"fan": 3}},
+    {"name": "pre185", "ibts": 185, "set": {"fan": 4}, "notify": "power held at P8 into first crack; listen for it and mark it."},
+    {"name": "fc198", "ibts": 198, "set": {"power": 6, "fan": 5}, "at_first_crack": true}
+  ],
+  "drop": {"after_first_crack": 9, "min": 202, "max": 207, "no_mark_by": 200, "if_no_mark": 205},
+  "too_hot": 210,
+  "expect": "Yellowing near 4:15, first crack 7:45 to 8:30 near IBTS 195 to 200, out about 1:15 to 1:30 later, 9:15 to 10:00 in all. Weight loss 12 to 13.5%.",
+  "rest": "7 to 10 days before it tastes its best as pour-over; drinkable from day 3.",
+  "tried": "Not roasted yet."
+}

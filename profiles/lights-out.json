@@ -1,0 +1,21 @@
+{
+  "name": "Claude - Colombia Loma Verde EA Decaf",
+  "coffee": "Lights Out",
+  "lot": "Sweet Maria's Colombia Loma Verde EA Decaf (washed, sugarcane decaffeinated)",
+  "aim": "City+ to Full City",
+  "green_g": 756,
+  "preheat": 260,
+  "charge": {"power": 8, "fan": 2, "drum": 9},
+  "pace": [[150, 285], [170, 405], [190, 555]],
+  "steps": [
+    {"name": "mark150", "ibts": 150, "set": {"fan": 3}},
+    {"name": "pre180", "ibts": 180, "set": {"power": 7}, "notify": "P7. Decaf cracks quietly: go by the sharp vinegar smell and a dip in the rate of rise, and mark first crack."},
+    {"name": "fc196", "ibts": 196, "set": {"power": 6, "fan": 4}, "at_first_crack": true},
+    {"name": "dev204", "ibts": 204, "set": {"power": 5, "fan": 5}}
+  ],
+  "drop": {"after_first_crack": 12, "min": 207, "max": 211, "no_mark_by": 203, "if_no_mark": 210},
+  "too_hot": 215,
+  "expect": "The beans start brown, so colour says nothing: yellowing is taken as IBTS 150. First crack 8:30 to 9:15, probably near IBTS 197 to 202, out 1:45 to 2:15 later, 10:30 to 11:30 in all. Weight loss 10 to 12%. Some oil on the beans a day later is normal.",
+  "rest": "2 to 4 days for drip, 5 to 7 for espresso. Decaf stales faster: sell within two weeks of the roast.",
+  "tried": "Not roasted yet."
+}

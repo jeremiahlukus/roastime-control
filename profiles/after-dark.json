@@ -1,0 +1,20 @@
+{
+  "name": "Claude - Polar Expresso Holiday Blend",
+  "coffee": "After Dark",
+  "lot": "Sweet Maria's Polar Expresso Holiday Blend",
+  "aim": "Full City",
+  "green_g": 800,
+  "preheat": 270,
+  "charge": {"power": 8, "fan": 2, "drum": 9},
+  "pace": [[150, 270], [170, 390], [190, 540]],
+  "steps": [
+    {"name": "yellow150", "ibts": 150, "set": {"fan": 3}},
+    {"name": "mid175", "ibts": 175, "set": {"fan": 4}},
+    {"name": "pre190", "ibts": 190, "set": {"power": 7}, "notify": "P7, first crack expected soon."},
+    {"name": "fc199", "ibts": 199, "set": {"power": 6, "fan": 5}, "at_first_crack": true},
+    {"name": "dev208", "ibts": 208, "set": {"power": 5, "fan": 6}}
+  ],
+  "drop": {"after_first_crack": 17, "min": 213, "max": 219, "no_mark_by": 206, "if_no_mark": 216},
+  "too_hot": 221,
+  "tried": "26 Dec 2026: yellowing 4:25, first crack 8:20 at IBTS 195, ended 10:57 at IBTS 214 (2:37 of development, 24%)."
+}

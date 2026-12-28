@@ -38,33 +38,43 @@ for the library (recipes, roasts, beans) when no roast is running.
   - `r.py prs`: the roaster's PRS button (starts preheat, starts the roast, starts cooling)
   - `r.py power 8`, `r.py fan 3`, `r.py drum 9`
   - `r.py yellow`, `r.py fc`: mark yellowing and first crack on the roast
-- `ctl.py`: the controller. Polls every 2 seconds, logs every 15, applies each step of the
+- `ctl.py <profile>`: the controller. Polls every 2 seconds, logs every 15, applies each step of the
   profile when the IBTS reaches its temperature, confirms each setting from the roaster's
   own report, adds power if the batch is behind pace, and exits with a `NOTIFY` line at
   moments the operator should hear about (ready to charge, roast started, first crack
   near, close to the drop temperature, roast ended). Run it again to continue; progress is kept in
   `ctl_state.json` (delete it before a new roast).
 
-## The profile in `ctl.py`
+## Profiles
 
-800 g of Sweet Maria's Polar Expresso Holiday Blend, aiming for Full City: preheat 270°C,
-charge at P8 F2 D9, first crack near 9:00 to 9:45, drop at first crack + 17°C on the IBTS.
+A roast is a file in `profiles/`. `python3 ctl.py --check` reads them all.
 
-| IBTS | Power | Fan |
-|---|---|---|
-| charge | P8 | F2 |
-| 150°C | P8 | F3 |
-| 175°C | P8 | F4 |
-| 190°C | P7 | F4 |
-| 199°C or first crack marked | P6 | F5 |
+```sh
+rm -f ctl_state.json
+python3 r.py preheat 265        # the profile's "preheat"
+python3 ctl.py first-light      # run again with no name to continue after each NOTIFY
+```
 
-At the drop temperature the controller presses PRS, which ends the roast and starts
-cooling. A person still opens the door to let the beans out.
+| Profile | Coffee | Aim | Green | Preheat | Ends at | Roasted here |
+|---|---|---|---|---|---|---|
+| `after-dark` | Polar Expresso Holiday Blend | Full City | 800 g | 270°C | first crack + 17°C (213 to 219) | 26 Dec 2026 |
+| `first-light` | Ethiopia Uraga Raro Boda | City to City+ | 756 g | 265°C | first crack + 9°C (202 to 207) | not yet |
+| `front-porch` | Guatemala Xinabajul Donaldo Villatoro | City+ to Full City | 756 g | 270°C | first crack + 15°C (209 to 213) | not yet |
+| `lights-out` | Colombia Loma Verde EA Decaf | City+ to Full City | 756 g | 260°C | first crack + 12°C (207 to 211) | not yet |
 
-First run, 26 Dec 2026: yellowing 4:25, first crack 8:20 at IBTS 195°C, ended 10:57 at
-IBTS 214°C (2:37 of development, 24% of the roast).
+Temperatures are the IBTS. Each step is applied when the IBTS reaches its temperature;
+the step marked `at_first_crack` is also applied the moment first crack is marked. The
+roast ends at the marked first crack plus `after_first_crack`, held between `min` and
+`max`; with no mark by `no_mark_by` it ends at `if_no_mark`. At the end the controller
+presses PRS, which stops the heat and starts cooling. A person still opens the door to
+let the beans out.
 
-Edit `STEPS`, `PACE` and the charge settings in `ctl.py` for another coffee or batch size.
+`after-dark`, first run, 26 Dec 2026: yellowing 4:25, first crack 8:20 at IBTS 195°C,
+ended 10:57 at IBTS 214°C (2:37 of development, 24% of the roast).
+
+Why each of the other three is set the way it is, and what was read to decide it, is in
+[`PROFILES.md`](PROFILES.md). **None of the three has been roasted: they are where the
+first batch starts, and the numbers change with what that batch does.**
 
 ## The recipe and the beans (26 Dec 2026)
 
