@@ -27,6 +27,12 @@ not depend on colour or on hearing the crack.
 
 Aim: City to City+, the seller's range. Light, tea-like, floral.
 
+- The seller's page (read 28 Dec 2026): washed, dried on raised beds, heirloom types,
+  Grade 1, 14 to 17 screen (small and uneven in size), arrived Aug 2026. Their City
+  roast ended 1:25 after first crack began and was sweeter than they expected; at City+
+  the cup was less bright, with a tannic edge like long-steeped black tea. So the
+  lighter end of the range is the one to hold.
+
 - Sweet Maria's on washed Ethiopia: the beans are dense but small and uneven in size;
   do not push hard heat early; carry enough energy into first crack that it rolls and
   ends cleanly in about 1:30 to 1:45 instead of trickling; Full City loses the florals.
@@ -48,6 +54,11 @@ Rest: light washed Ethiopia opens up slowly. Drinkable from day 3, best from abo
 Aim: City+ to Full City, inside the seller's City+ to Full City+. Caramel, nuts,
 chocolate, low acidity.
 
+- The seller's page (read 28 Dec 2026): washed, patio dried, Catuai, Caturra and Typica,
+  SHB EP (strictly hard bean), 15 to 17 screen, arrived Aug 2026. It "shows well at City"
+  but the warm, bittersweet flavours open at City+ and darker; low in acidity for a
+  Guatemala, and recommended for espresso.
+
 - Sweet Maria's Bullet profiles step the power down steadily and aim for first crack at
   7 to 8 minutes; P9 was too much for a pound of their espresso blend.
 - Scott Rao: 20 to 25% of the roast after first crack, with the rate of rise falling
@@ -63,7 +74,14 @@ Rest: 2 to 3 days for drip, 5 to 10 for espresso.
 
 ## Lights Out: Colombia Loma Verde EA Decaf (`lights-out`)
 
-Aim: City+ to Full City. Caramel, toffee, cocoa.
+Aim: City+ to Full City, inside the seller's City+ to Full City+. Caramel, toffee, cocoa.
+
+- The seller's page (read 28 Dec 2026): Finca Loma Verde, 1700 m, Caturra and Variedad
+  Colombia, Excelso 15+, 15 to 17 screen with some broken and misshapen beans from the
+  decaffeination, arrived Dec 2026. City+ gives the creamy caramel, burnt toffee and
+  brown butter; Full City is more cocoa, takes cream and suits espresso. The broken
+  pieces roast faster than whole beans, one more reason for the cooler charge and for
+  not going past Full City.
 
 - Sweet Maria's on decaf: it starts brown and stays wrinkled, so colour does not show
   the roast level; first crack is soft and easy to miss; it takes heat faster and can
@@ -92,8 +110,9 @@ coffee by roasters' accounts; roast it close to the order.
 - Aillio R1 manual: preheat and power by batch size, first crack 196 to 204°C on the IBTS.
 - Sweet Maria's library: roasting washed coffees from Ethiopia; Ethiopia fundamentals;
   roasting decaf coffee; "Aillio Bullet is still our top choice"; the Espresso Monkey
-  Bullet profile; the product pages for the three lots (the seller's site refused most
-  automated reads, so altitude, density and screen size for these lots were not read).
+  Bullet profile; the product pages for the three lots, read in a browser on 28 Dec 2026
+  (specifications and cupping notes; the pages give no density, and no altitude for the
+  Ethiopia or the Guatemala).
 - community.roast.world threads: decaf recipe; typical temperatures for cracks; IBTS
   drop temperature for roast levels; the worst batch size; an Ethiopia dry-process thread.
 - Royal Coffee Crown Jewel roast notes (a honey Ethiopia and a decaf Colombia, both 500 g
