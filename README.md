@@ -91,3 +91,16 @@ first batch starts, and the numbers change with what that batch does.**
   brings it into the app. A roast is linked with
   `roasts.updateRoastFieldValue(uid, "beanId", <bean uid>)`, which takes its green weight
   off the bean's stock on roast.world.
+
+## Recipes for the three new coffees (28 Dec 2026)
+
+"Claude - Ethiopia Uraga Raro Boda", "Claude - Guatemala Xinabajul Donaldo Villatoro"
+and "Claude - Colombia Loma Verde EA Decaf" were written into RoasTime from
+`profiles/`: `recipes.creatingRecipeReplace(<recipe>)` then `recipes.createRecipe()` in
+the page. A recipe cannot wait for the first crack mark, so each step uses the
+profile's temperature, and the end alert is the profile's `if_no_mark` (205, 211 and
+210°C). `ctl.py` is the one that counts from the marked first crack.
+
+A recipe saved this way lists its `events` as text in `recipes.recipes` until it is
+opened (`getViewRecipe`), where they are a list again like the Polar recipe's. None of
+the three has been loaded on the roaster yet.
