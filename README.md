@@ -104,3 +104,9 @@ profile's temperature, and the end alert is the profile's `if_no_mark` (205, 211
 A recipe saved this way lists its `events` as text in `recipes.recipes` until it is
 opened (`getViewRecipe`), where they are a list again like the Polar recipe's. None of
 the three has been loaded on the roaster yet.
+
+Each recipe's country was set with `getViewRecipe(uid)`, `viewRecipe.country = ...`,
+`updateViewRecipeOnlyDetails()`. On roast.world a bean's details (process, elevation,
+varietal) belong to the vendor's entry and cannot be edited from an inventory; only the
+stock can ("Create Adjustment": weight, cost, comment), and it refuses a weight of 0, so
+a cost cannot be added without changing the weight.
